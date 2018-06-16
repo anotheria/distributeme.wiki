@@ -7,19 +7,11 @@ All annotations supported by DistributeMe are SOURCE type annotations, meaning t
 ## Overview
 | Annotation | Target | Parameter |
 | - | - | - |
-|CombinedService |Class|	services|
-|ConcurrencyControl
-
-Class, Method	strategyClass, parameter
-|ConcurrencyControlClientSideLimit
-
-Class, Method	value
-|ConcurrencyControlLimit
-
-Class, Method	client, server
-|ConcurrencyControlServerSideLimit
-
-Class, Method	value
+| CombinedService |Class|	services|
+|ConcurrencyControl |Class, Method	|strategyClass, parameter|
+|ConcurrencyControlClientSideLimit|Class, Method|	value
+|ConcurrencyControlLimit | Class, Method	|client, server|
+|ConcurrencyControlServerSideLimit|Class, Method|	value|
 |DistributeMe|Class|extension, initcode, moskitoSupport, factoryClazz, enableEventService|
 |DontRoute|Method| |
 |FailBy|Class, Method|strategyClass, reuseRouter|
@@ -33,9 +25,6 @@ Class, Method	value
 DistributeMe
 Main annotation to mark a service (which is a java interface) as distributable. The java compiler will scan all java files during compile for DistributeMe annotation and process them
 with DistributeMe code generator.
-
-
-
 
 extension
 
