@@ -165,29 +165,30 @@ CombinedService
 Indicates that the interface is a combined service, which means that it just extends a couple of services which are than run together in one vm. CombinedServices have no generated stubs or skeletons, just servers and startup scripts.
 
 Example:
-
+```java
 @DistributeMe
  @CombinedService(services={AdminService.class, BusinessService.class})
  public interface BusinessAndAdminService{
  //this interface is empty, its only used as a control of the generator.
  }
- 
+ ```
 
-ConcurrencyControl
-Allows to specify a custom class that will control number of concurrent requests to a service (either from client or from service). Please note, that this is the general approach, for convenience shortcut methods ConcurrencyControlLimit, ConcurrencyControlClientSideLimit and ConcurrencyControlServerSideLimit were added.
+### ConcurrencyControl
+Allows to specify a custom class that will control number of concurrent requests to a service (either from client or from service). Please note, that this is the general approach, for convenience shortcut methods `ConcurrencyControlLimit`, `ConcurrencyControlClientSideLimit` and `ConcurrencyControlServerSideLimit` were added.
 
 Example:
-
+```
 @ConcurrencyControl(strategyClass=MyConcurrencyStrategy.class, strategyParameter="foo")
 void printStats();
-The strategy class parameter must implement org.distributeme.core.concurrencycontrol.ConcurrencyControlStrategy interface. For convenience we recommend to extends org.distributeme.core.concurrencycontrol.AbstractConcurrencyControlStrategy class, which provides dummy implementation of all methods and override the methods you want.
+```
+The strategy class parameter must implement `org.distributeme.core.concurrencycontrol.ConcurrencyControlStrategy` interface. For convenience we recommend to extends org.distributeme.core.concurrencycontrol.AbstractConcurrencyControlStrategy class, which provides dummy implementation of all methods and override the methods you want.
 
-ConcurrencyControlClientSideLimit
+### ConcurrencyControlClientSideLimit
 Defines a concurrency control limit on client side only. Applicable to interfaces or methods. If applied to interface, the limit is valid for all unannotated methods.
 
 Example:
 
-  @ConcurrencyControlClientSideLimit(3)
+@ConcurrencyControlClientSideLimit(3)
  long clientSideLimitedMethod(long parameter);
 ConcurrencyControlLimit
 Defines a pair of concurrency control limits for each, client and server. Applicable to interfaces or methods. If applied to interface, the limit is valid for all unannotated methods.
@@ -198,7 +199,7 @@ Example:
 long bothSideLimitedMethod(long parameter);
  
 
-ConcurrencyControlServerSideLimit
+### ConcurrencyControlServerSideLimit
 Defines a concurrency control limit on server side only. Applicable to interfaces or methods. If applied to interface, the limit is valid for all unannotated methods.
 
 Example:
@@ -207,14 +208,15 @@ Example:
 long serverSideLimitedMethod(long parameter);
  
 
-ServerListener
+### ServerListener
 Attaches an instance of ServerLifecycleListener to the generated Server class. If you need more listeners, use configuration option in distributeme.json. 
 
 Example:
-
+```java
 @DistributeMe()
 @ServerListener(listenerClass=ServerLifecycleSysOutPrinterListener.class)
 public interface EchoService extends Service {
 ...
 }
+```
  
