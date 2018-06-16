@@ -29,13 +29,9 @@ with DistributeMe code generator.
 | Parameter | default | Description |
 | --- | --- | --- |
 |extension|Extension.LOCAL | Name of the extension for MetaFactory lookup.  |
-
 |initcode |  | Array of strings which is included into the generated server init method  |
 | moskitoSupport  | true | Generate moskito support. Recommended.
-| factoryClazz
-
-Class that implements a factory for the interface implementation
-
+| factoryClazz| | Class that implements a factory for the interface implementation
 | enableEventService  | true  | Starts the embedded event service. Recommended  | 
 | protocols | RMI | List of supported protocols for this interface.  | 
 | logWriterClazz  |  SysErrorLogWriter.class  | Class of LogWriter implementation.  | 
@@ -69,62 +65,52 @@ boolean modEcho(String dummyParameter, boolean parameter) throws ModedServiceExc
 ### FailBy
 Sets the failing strategy for the class/method.
 
-strategyClass
-
-An implementation of FailingStrategy which is used to determine proper reaction to server failure.
-
-reuseRouter
-
-false	If true the stub tried to reuse the router instance instead of creating new object. This is useful (and mostly needed) if router and failover is the same object.
+| Parameter | default | Description |
+|strategyClass | An implementation of FailingStrategy which is used to determine proper reaction to server failure.|
+|reuseRouter |false	|If true the stub tried to reuse the router instance instead of creating new object. This is useful (and mostly needed) if router and failover is the same object.|
 
 Example:
-
+```java
 @DistributeMe
 @FailBy(strategyClass=FailCall.class)
 public interface FailableService extends Service{
 @FailBy(strategyClass=RetryCallOnce.class)
 void retryOnceMethod();
+```
  
 
-RouteMe
+### RouteMe
 Enables routing for the class.
 
 
 
-
-providerClass
-
- 
-
-Class extending RegistrationNameProvider which is used to determine registration name upon start
-
-providerParameter
-
- 
-
-Customization parameter for the RegistrationNameProvider
+| Parameter | default | Description |
+| --- | --- | --- |
+|providerClass | |Class extending RegistrationNameProvider which is used to determine registration name upon start|
+|providerParameter | |Customization parameter for the RegistrationNameProvider|
 
 
 Example:
-
+```java
 @DistributeMe(
         initcode={"MetaFactory.addFactoryClass(org.distributeme.test.mod.ModedService.class, Extension.LOCAL, org.distributeme.test.mod.ModedServiceFactory.class);"}
 )
 @RouteMe(providerClass=PropertyBasedRegistrationNameProvider.class, providerParameter="mod")
 @Route(routerClass=ParameterBasedModRouter.class, routerParameter="2,0")
 public interface ModedService extends Service{
- 
+``` 
 
-SupportService
+### SupportService
 Marks an interface as support service. Support service is meant to be a helper in another service, therefore it will have no main method in the *Server.java. Useable if you want to combine multiple services into one VM and prevent someone from starting them separately.
 Example:
 
+```java
 @DistributeMe(moskitoSupport=false, factoryClazz=LifecycleSupportServiceFactory.class)
 @SupportService
 public interface LifecycleSupportService extends LifecycleComponent,Service{
- 
+``` 
 
-CombinedService
+### CombinedService
 Indicates that the interface is a combined service, which means that it just extends a couple of services which are than run together in one vm. CombinedServices have no generated stubs or skeletons, just servers and startup scripts.
 
 Example:
@@ -150,17 +136,18 @@ The strategy class parameter must implement `org.distributeme.core.concurrencyco
 Defines a concurrency control limit on client side only. Applicable to interfaces or methods. If applied to interface, the limit is valid for all unannotated methods.
 
 Example:
-
+```java
 @ConcurrencyControlClientSideLimit(3)
  long clientSideLimitedMethod(long parameter);
-ConcurrencyControlLimit
+```
+### ConcurrencyControlLimit
 Defines a pair of concurrency control limits for each, client and server. Applicable to interfaces or methods. If applied to interface, the limit is valid for all unannotated methods.
 
 Example:
-
+```java
 @ConcurrencyControlLimit(client=4, server=5)
 long bothSideLimitedMethod(long parameter);
- 
+``` 
 
 ### ConcurrencyControlServerSideLimit
 Defines a concurrency control limit on server side only. Applicable to interfaces or methods. If applied to interface, the limit is valid for all unannotated methods.
