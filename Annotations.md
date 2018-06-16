@@ -26,87 +26,50 @@ DistributeMe
 Main annotation to mark a service (which is a java interface) as distributable. The java compiler will scan all java files during compile for DistributeMe annotation and process them
 with DistributeMe code generator.
 
-extension
+| Parameter | default | Description |
+| --- | --- | --- |
+|extension|Extension.LOCAL | Name of the extension for MetaFactory lookup.  |
 
-Extension.LOCAL
-
-Name of the extension for MetaFactory lookup.
-
-initcode
-
- 
-
-Array of strings which is included into the generated server init method
-
-moskitoSupport
-
-true
-
-Generate moskito support. Recommended.
-
-factoryClazz
-
- 
+|initcode |  | Array of strings which is included into the generated server init method  |
+| moskitoSupport  | true | Generate moskito support. Recommended.
+| factoryClazz
 
 Class that implements a factory for the interface implementation
 
-enableEventService
-
-true
-
-Starts the embedded event service. Recommended
-
-protocols
-
-RMI
-
-List of supported protocols for this interface.
-
-logWriterClazz
-
-SysErrorLogWriter.class
-
-Class of LogWriter implementation.
-
-agentsSupport
-
-true
-
-Support for mobile agents
-
-asynchSupport	false	If true generate asynchronous stub for asynchronous calls.
-asynchCallTimeout	-1	Timeout for asynchronous calls in blocking mode. If not set (-1) the default is taken. See org.distributeme.core.Defaults.getDefaultAsynchCallTimeout().
-asynchExecutorPoolSize	-1	Internal Threadpool size for asynchronous calls. If not set (-1) the default is taken.  See org.distributeme.core.Defaults.getAsynchExecutorPoolSize().
+| enableEventService  | true  | Starts the embedded event service. Recommended  | 
+| protocols | RMI | List of supported protocols for this interface.  | 
+| logWriterClazz  |  SysErrorLogWriter.class  | Class of LogWriter implementation.  | 
+| agentsSupport | true  | Support for mobile agents  | 
+| asynchSupport	 | false	 |  If true generate asynchronous stub for asynchronous calls. | 
+| asynchCallTimeout | 	-1	 | Timeout for asynchronous calls in blocking mode. If not set (-1) the default is taken.  See org.distributeme.core.Defaults.getDefaultAsynchCallTimeout(). | 
+| asynchExecutorPoolSize | -1 | Internal Threadpool size for asynchronous calls. If not set (-1) the default is taken.  See org.distributeme.core.Defaults.getAsynchExecutorPoolSize(). | 
 
 Example:
-
+```java
 @DistributeMe(factoryClazz = org.distributeme.test.echo.EchoServiceFactory.class)
 public interface EchoService extends Service {
+```
 
-
-h3. DontRoute 
+### DontRoute 
 Excludes a method from routing.
 
+```java
 @DontRoute long unmodEcho(long parameter) throws ModedServiceException;
- 
+```
 
-Route
+### Route
 Enables routing for the method. If applied to class enables default routing for all methods. 
 Route annotation applied to a method overrides the Route annotation applies to the class.
 
+```java
 @Route(routerClass=ParameterBasedModRouter.class, routerParameter="2,1")
 boolean modEcho(String dummyParameter, boolean parameter) throws ModedServiceException;
- 
+``` 
 
-FailBy
+### FailBy
 Sets the failing strategy for the class/method.
 
-
-
-
 strategyClass
-
- 
 
 An implementation of FailingStrategy which is used to determine proper reaction to server failure.
 
