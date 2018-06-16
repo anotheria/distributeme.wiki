@@ -5,9 +5,9 @@
 All annotations supported by DistributeMe are SOURCE type annotations, meaning that they are processed by the apt precompiler at compile time and do not influence compiled bytecode.
 
 ## Overview
-| Annotation | Target | Parameter |
+| Annotation | Target | Parameter |
 | --- | ---- | ----- |
-| CombinedService |Class|	services|
+|CombinedService | Class | services |
 |ConcurrencyControl |Class, Method	|strategyClass, parameter|
 |ConcurrencyControlClientSideLimit|Class, Method|	value
 |ConcurrencyControlLimit | Class, Method	|client, server|
@@ -153,10 +153,10 @@ long bothSideLimitedMethod(long parameter);
 Defines a concurrency control limit on server side only. Applicable to interfaces or methods. If applied to interface, the limit is valid for all unannotated methods.
 
 Example:
-
+```java
 @ConcurrencyControlServerSideLimit(5)
 long serverSideLimitedMethod(long parameter);
- 
+```
 
 ### ServerListener
 Attaches an instance of ServerLifecycleListener to the generated Server class. If you need more listeners, use configuration option in distributeme.json. 
