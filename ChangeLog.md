@@ -1,9 +1,9 @@
 # DistributeMe ChangeLog
 
-## 2.5.2 
+### 2.5.2 
 * https://github.com/anotheria/distributeme/issues/25
 
-## 2.5.1 - 2023-02-10
+### 2.5.1 - 2023-02-10
 * https://github.com/anotheria/distributeme/pull/24
 
 ## 2.5.0 - 2023-01-12 
