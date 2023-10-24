@@ -20,10 +20,10 @@ serviceBindingPort | Binding port for the service. If not specified 0 is used, w
 
 It is possible to run distributeme with system properties only. However, if you run with configuration file (recommended) this is the minimal file you should have in your *CLASSPATH*.
 
-´´´
+```
 {
         registryContainerHost: "127.0.0.1",
         registryContainerPort: 9229,
 } 
-´´´
+```
 
