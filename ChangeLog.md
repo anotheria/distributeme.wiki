@@ -1,6 +1,6 @@
 # DistributeMe ChangeLog
 
-### 2.5.3 - SNAPSHOT
+### 2.5.3 - 2023-10-26
 * https://github.com/anotheria/distributeme/issues/27
 
 ### 2.5.2 - 2023-10-25
