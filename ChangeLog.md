@@ -1,5 +1,11 @@
 # DistributeMe ChangeLog
 
+### 4.0.2 - 2024-01-24
+* [handling for jvmversion 21, setting security manager now in ServerSideUtils](https://github.com/anotheria/distributeme/commit/6ace3310e558326739a5e8fc176097abce668969)
+
+### 4.0.0 - 2023-12-24
+* Initial version with Java11+ support
+
 ### 2.5.3 - 2023-10-26
 * https://github.com/anotheria/distributeme/issues/27
 
