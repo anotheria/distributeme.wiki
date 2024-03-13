@@ -5,10 +5,14 @@
 In the DistributeMe world a server is just a java process, running on a machine somewhere. A client, which is another process, or webserver, or just a class started from eclipse doesn't know where the server is running. To find out the location of the service you need a third player, someone known to both. This is the registry. The server registers itself at the registry (bind) and the client ask the registry about the whereabouts of the service (lookup). This way the client can dynamically lookup a service without a need for hardwired configuration.
 The CORBA analogy is the NameService.
 
-## Registry Process
+## Registry process
 DistributeMe Registry is a web application. The code expects the registry to response at port 9229 (configurable through *distributeme.json*).
 
 DistributeMe Registry is available as [Docker image](https://hub.docker.com/r/anotheria/distributeme-registry).
+
+```
+docker run -p9229:9229 anotheria/distributeme-registry:latest
+```
 
 ## Registry format
 
