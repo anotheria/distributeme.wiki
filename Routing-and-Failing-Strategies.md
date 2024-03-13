@@ -91,3 +91,9 @@ Of course you are free to implement strategies that sleep another amount of time
 ### RetryOnce
 
 The above strategies are also imaginable in combination with RetryOnce
+```
+@DistributeMe()
+@FailBy(strategyClass=RetryCallOnce.class)
+```
+
+RetryOnce will do exactly what the name says. It is very useful in low-traffic environments, as it will allow the clients to survive service restart, as they will obtain new reference in the RetryOnce logic and continue working with the new instance.
