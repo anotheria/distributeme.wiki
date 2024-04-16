@@ -9,12 +9,12 @@ All annotations supported by DistributeMe are SOURCE type annotations, meaning t
 | Annotation | Target | Parameter |
 | --- | --- | --- |
 | CombinedService | Class | services |
+| ConcurrencyControl | Class, Method	| strategyClass, parameter |
 
 blub
 
 
 .... 
-| ConcurrencyControl | Class, Method	| strategyClass, parameter |
 
 
 
