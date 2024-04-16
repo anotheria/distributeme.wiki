@@ -27,6 +27,110 @@ There are now following interceptors available:
 | FlippingServiceUnavailableByConfigurationInterceptor | Same as ServiceUnavailableByConfigurationInterceptor but the interceptor only acts with a given chance. |
 
 
+## Configuration
+
+### Enabling interceptors 
+
+To enable availability testing interceptors generally, they have to be configured in the distributeme.json as all other interceptors
+
+```
+{
+	registryContainerPort: 9229,
+	registryContainerHost: "localhost",
+
+...
+	"interceptor.1": "org.distributeme.core.interceptor.availabilitytesting.ServiceUnavailableByPropertyInterceptor", 
+	"interceptor.2": "org.distributeme.core.interceptor.availabilitytesting.ServerSideSlowDownByPropertyInterceptor",
+	"interceptor.3": "org.distributeme.core.interceptor.availabilitytesting.ServerSideSlowDownByConfigurationInterceptor", 
+...
+}
+```
+
+of course interceptors can be also placed under different environments as all other configurations with [ConfigureMe](http://www.configureme.org/).
+
+```
+{
+...
+  "test": {
+    "flip": {
+      "interceptor.1": "org.distributeme.core.interceptor.availabilitytesting.FlippingServiceUnavailableByConfigurationInterceptor", 
+      "interceptor.2": "org.distributeme.core.interceptor.availabilitytesting.FlippingServerSideSlowDownByConfigurationInterceptor",
+      "interceptor.3": "org.distributeme.core.interceptor.availabilitytesting.FlippingServerSideSlowDownByConfigurationInterceptor", 
+    },
+  }
+}  
+```
+
+n this case the interceptors will only become active if the component (server or client) is running in test_flip configureme environment. However, the alone presence of the interceptor is not sufficient to make it work. The interceptor (at least the prepackaged) need at least the service id of the target service, otherwise they would intercept all traffic which may be counter-productive. 
+
+There are generally two ways to configure an interceptor, configuration file or properties (There is a flavour of each interceptor that supports either configuration)
+
+
+### Configuration file
+
+The configuration file which is used to configure the interceptors is called availabilitytesting.json.
+
+Here is an example:
+
+``` 
+{
+	"serviceIds": ["org_distributeme_test_echo_EchoService", "org_distributeme_test_whatever_FooService"],
+	"slowDownTimeInMillis": 10000,
+}
+```
+
+Please note that this configuration is reread continuously (all 10 seconds approx.) and can be changed on-the-fly. 
+
+Of course the standard ConfigureMe environment cascading is supported:
+
+```
+{
+	"serviceIds": ["org_distributeme_test_echo_EchoService", "foo"],
+	"slowDownTimeInMillis": 10000,
+	
+	"test": {
+		"flip":{
+			"slowDownTimeInMillis": 1000,
+			"flip70":{
+				"flipChanceInPercent": 70,
+			},
+			"flip10":{
+				"flipChanceInPercent": 10,
+			},
+		},
+	}
+}
+```
+
+In order to use the configuration you have to submit your environment to the process.
+
+```
+java -Xmx256M -Xms64M -classpath $CLASSPATH -Dconfigureme.defaultEnvironment=test_flip_flip10 <classname>
+
+```
+
+### Properties
+
+Using system properties is a bit less flexible, because you have actually to restart the process to make them work, but easier for a quick test, especially server side. The names of the properties are defined in the file
+
+org.distributeme.core.interceptor.availabilitytesting.Constants. You can simply submit them to the process start command.
+
+``` 
+./start.sh -DavailabilityTestingServiceId=org_distributeme_test_echo_EchoService org.distributeme.test.echo.generated.EchoServer
+```
+
+### Configuration options
+
+Following configuration options are supported right now:
+
+
+| Name in Configuration File | Name of the Property | Meaning, Values
+| -- | -- | --
+| serviceIds | availabilityTestingServiceId | Service ids. It can be one, a comma separated list, or asterisk. Asterisk means any.
+| slowDownTimeInMillis | availabilityTestingSlowDownTimeInMillis | Time by which the execution will be slowed down. Default is 10.000 ms. |
+| flipChanceInPercent | availabilityTestingFlipChanceInPercent | Chance in percent for service to flip. Flip chance is only a probability, a | flip chance of 50% will not guarantee that every second request fails. The flip chance is implemented asboolean flip = random.nextInt(100)| <flipChance. |
+
+
 
 
 
