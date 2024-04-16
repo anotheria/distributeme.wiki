@@ -10,6 +10,9 @@ All annotations supported by DistributeMe are SOURCE type annotations, meaning t
 | --- | --- | --- |
 | CombinedService | Class | services |
 | ConcurrencyControl | Class, Method	| strategyClass, parameter |
+| ConcurrencyControlClientSideLimit|Class, Method|	value
+| ConcurrencyControlLimit | Class, Method	|client, server|
+| ConcurrencyControlServerSideLimit|Class, Method|	value|
 
 blub
 
@@ -18,9 +21,6 @@ blub
 
 
 
-| ConcurrencyControlClientSideLimit|Class, Method|	value
-| ConcurrencyControlLimit | Class, Method	|client, server|
-| ConcurrencyControlServerSideLimit|Class, Method|	value|
 | DistributeMe|Class|extension, initcode, moskitoSupport, factoryClazz, enableEventService|
 | DontRoute|Method| |
 | FailBy|Class, Method|strategyClass, reuseRouter|
