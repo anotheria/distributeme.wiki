@@ -5,20 +5,21 @@
 All annotations supported by DistributeMe are SOURCE type annotations, meaning that they are processed by the apt precompiler at compile time and do not influence compiled bytecode.
 
 ## Overview
+
 | Annotation | Target | Parameter |
 | --- | ---- | ----- |
-|CombinedService | Class | services |
-|ConcurrencyControl |Class, Method	|strategyClass, parameter|
-|ConcurrencyControlClientSideLimit|Class, Method|	value
-|ConcurrencyControlLimit | Class, Method	|client, server|
-|ConcurrencyControlServerSideLimit|Class, Method|	value|
-|DistributeMe|Class|extension, initcode, moskitoSupport, factoryClazz, enableEventService|
-|DontRoute|Method| |
-|FailBy|Class, Method|strategyClass, reuseRouter|
-|Route | Class, Method |routerClass, routerParameter|
-|RouteMe|Class|providerClass, providerParameter|
-|SupportService|Class| |
-|ServerListener|Class	|listenerClass|
+| CombinedService | Class | services |
+| ConcurrencyControl |Class, Method	|strategyClass, parameter|
+| ConcurrencyControlClientSideLimit|Class, Method|	value
+| ConcurrencyControlLimit | Class, Method	|client, server|
+| ConcurrencyControlServerSideLimit|Class, Method|	value|
+| DistributeMe|Class|extension, initcode, moskitoSupport, factoryClazz, enableEventService|
+| DontRoute|Method| |
+| FailBy|Class, Method|strategyClass, reuseRouter|
+| Route | Class, Method |routerClass, routerParameter|
+| RouteMe|Class|providerClass, providerParameter|
+| SupportService|Class| |
+| ServerListener|Class	|listenerClass|
 
 
 ## Details
