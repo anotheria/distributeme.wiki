@@ -7,7 +7,7 @@ All annotations supported by DistributeMe are SOURCE type annotations, meaning t
 ## Overview
 
 | Annotation | Target | Parameter |
-| --- | ---- | ----- |
+| --- | --- | --- |
 | CombinedService | Class | services |
 | ConcurrencyControl |Class, Method	|strategyClass, parameter|
 | ConcurrencyControlClientSideLimit|Class, Method|	value
