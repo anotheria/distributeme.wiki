@@ -27,8 +27,7 @@ Updated answer: from version 4.x DistributeMe requires at least Java11.
 ## Version of registry vs. core
 Question: Should the registry have the same version number as the other packages?
 
-Answer: Generally: it is better, but not 100% necessary. If you are executing a minor update (1.0.1 to 1.0.2) you don't have to update the registry. However major updates (second number involved) like 1.0.x to 1.1.x indicate that the inter package protocols have been changed and therefor a complete update is required. The only exclusion to this rule is 1.0.5, it changes the registry protocol but we didn't update version numbers properly back then. 
-
+It should be same major version (the first digit of the version number) 
  
 
 ## Distributeme-support 
