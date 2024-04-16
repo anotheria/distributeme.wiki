@@ -21,17 +21,10 @@ All annotations supported by DistributeMe are SOURCE type annotations, meaning t
 | SupportService|Class| |
 | ServerListener|Class	|listenerClass|
 
-blub
-
-
-.... 
-
-
-
 
 
 ## Details
-DistributeMe
+###DistributeMe
 Main annotation to mark a service (which is a java interface) as distributable. The java compiler will scan all java files during compile for DistributeMe annotation and process them
 with DistributeMe code generator.
 
