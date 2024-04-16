@@ -69,6 +69,7 @@ boolean modEcho(String dummyParameter, boolean parameter) throws ModedServiceExc
 Sets the failing strategy for the class/method.
 
 | Parameter | default | Description |
+| --- | --- | --- |
 |strategyClass | An implementation of FailingStrategy which is used to determine proper reaction to server failure.|
 |reuseRouter |false	|If true the stub tried to reuse the router instance instead of creating new object. This is useful (and mostly needed) if router and failover is the same object.|
 
