@@ -13,6 +13,13 @@ All annotations supported by DistributeMe are SOURCE type annotations, meaning t
 | ConcurrencyControlClientSideLimit|Class, Method|	value
 | ConcurrencyControlLimit | Class, Method	|client, server|
 | ConcurrencyControlServerSideLimit|Class, Method|	value|
+| DistributeMe|Class|extension, initcode, moskitoSupport, factoryClazz, enableEventService|
+| DontRoute|Method| |
+| FailBy|Class, Method|strategyClass, reuseRouter|
+| Route | Class, Method |routerClass, routerParameter|
+| RouteMe|Class|providerClass, providerParameter|
+| SupportService|Class| |
+| ServerListener|Class	|listenerClass|
 
 blub
 
@@ -21,13 +28,6 @@ blub
 
 
 
-| DistributeMe|Class|extension, initcode, moskitoSupport, factoryClazz, enableEventService|
-| DontRoute|Method| |
-| FailBy|Class, Method|strategyClass, reuseRouter|
-| Route | Class, Method |routerClass, routerParameter|
-| RouteMe|Class|providerClass, providerParameter|
-| SupportService|Class| |
-| ServerListener|Class	|listenerClass|
 
 
 ## Details
