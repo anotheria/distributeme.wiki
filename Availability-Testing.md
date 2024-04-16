@@ -128,9 +128,31 @@ Following configuration options are supported right now:
 | -- | -- | --
 | serviceIds | availabilityTestingServiceId | Service ids. It can be one, a comma separated list, or asterisk. Asterisk means any.
 | slowDownTimeInMillis | availabilityTestingSlowDownTimeInMillis | Time by which the execution will be slowed down. Default is 10.000 ms. |
-| flipChanceInPercent | availabilityTestingFlipChanceInPercent | Chance in percent for service to flip. Flip chance is only a probability, a | flip chance of 50% will not guarantee that every second request fails. The flip chance is implemented asboolean flip = random.nextInt(100)| <flipChance. |
+| flipChanceInPercent | availabilityTestingFlipChanceInPercent | Chance in percent for service to flip. Flip chance is only a probability, a  flip chance of 50% will not guarantee that every second request fails. The flip chance is implemented asboolean flip = random.nextInt(100)| <flipChance. |
 
 
+## Running 
 
+Running availability testing is not much different from running normal DistributeMe Service environment. For my test runs, I created a script (which is part of distributeme-test) project:
+
+``` 
+#!/bin/bash
+export VERSION=1.2.1-SNAPSHOT
+CLASSPATH=test/appdata:target/distributeme-test-$VERSION-jar-with-dependencies.jar
+echo CLASSPATH: $CLASSPATH
+java -Xmx256M -Xms64M -classpath $CLASSPATH -Dconfigureme.defaultEnvironment=test $*
+``` 
+
+Now I only need to start the server:
+
+```./start.sh -DavailabilityTestingServiceId=* org.distributeme.test.echo.generated.EchoServer```
+
+and the client
+
+```./start.sh org.distributeme.test.echo.MakeRemoteCallsForever```
+
+and the party starts. 
+
+ 
 
 
