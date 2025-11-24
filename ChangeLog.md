@@ -1,7 +1,11 @@
 # DistributeMe ChangeLog
 
 ### Current
+* Various fixes according to claude analysis https://github.com/anotheria/distributeme/blob/develop/SECURITY_ANALYSIS_REPORT.md
+
+### 4.0.3 - 2025-09-24
 * Added getServicesRegisteredInRegistry to RegistryUtil to retrieve all services in a remote registry.
+* Smaller version bumps, updated publishing to new sonatype system, updated parent etc.
 
 ### 4.0.2 - 2024-01-24
 * [handling for jvmversion 21, setting security manager now in ServerSideUtils](https://github.com/anotheria/distributeme/commit/6ace3310e558326739a5e8fc176097abce668969)
